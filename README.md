@@ -7,19 +7,82 @@
 <a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
 </p>
 
-## About Laravel
+## SSO Implementation with Laravel Socialite
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+This project includes a full SSO setup using [Laravel Socialite](https://laravel.com/docs/socialite), supporting GitHub, Google, Facebook, and Apple out of the box.
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+### Prerequisites
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+- PHP 8.2+
+- Composer
+- A Social OAuth application (GitHub, Google, etc.)
+
+### Installation & Setup
+
+1. **Install Dependencies**
+   ```bash
+   composer install
+   ```
+
+2. **Environment Configuration**
+   Copy `.env.example` to `.env` and fill in your OAuth credentials:
+   ```env
+   GITHUB_CLIENT_ID=your-github-client-id
+   GITHUB_CLIENT_SECRET=your-github-client-secret
+   GITHUB_REDIRECT_URI="${APP_URL}/auth/github/callback"
+
+   GOOGLE_CLIENT_ID=your-google-client-id
+   GOOGLE_CLIENT_SECRET=your-google-client-secret
+   GOOGLE_REDIRECT_URI="${APP_URL}/auth/google/callback"
+
+   FACEBOOK_CLIENT_ID=your-facebook-client-id
+   FACEBOOK_CLIENT_SECRET=your-facebook-client-secret
+   FACEBOOK_REDIRECT_URI="${APP_URL}/auth/facebook/callback"
+
+   APPLE_CLIENT_ID=your-apple-client-id
+   APPLE_CLIENT_SECRET=your-apple-client-secret
+   APPLE_REDIRECT_URI="${APP_URL}/auth/apple/callback"
+   APPLE_KEY_ID=your-apple-key-id
+   APPLE_TEAM_ID=your-apple-team-id
+   APPLE_PRIVATE_KEY=your-apple-private-key
+   ```
+
+3. **Database Migration**
+   Run the migrations to add SSO fields to the `users` table:
+   ```bash
+   php artisan migrate
+   ```
+
+### SSO Usage
+
+The following routes are available:
+
+- `GET /auth/{provider}`: Redirects the user to the provider's authentication page.
+- `GET /auth/{provider}/callback`: Handles the callback from the provider.
+
+Replace `{provider}` with `github`, `google`, `facebook`, or `apple`.
+
+Example links:
+- [Login with GitHub](http://localhost/auth/github)
+- [Login with Google](http://localhost/auth/google)
+- [Login with Facebook](http://localhost/auth/facebook)
+- [Login with Apple](http://localhost/auth/apple)
+
+### Testing
+
+The SSO implementation is covered by feature tests using Mockery to simulate Socialite's behavior.
+
+Run the tests using Artisan:
+```bash
+php artisan test tests/Feature/Auth/SocialiteAuthTest.php
+```
+
+### SSO Logic Details
+
+- **Controller**: `app/Http/Controllers/Auth/SocialAuthController.php`
+- **Routes**: `routes/web.php`
+- **Model**: `app/Models/User.php` (updated with `provider_id`, `provider_name`, etc.)
+- **Migration**: `database/migrations/xxxx_xx_xx_xxxxxx_add_social_fields_to_users_table.php`
 
 ## Learning Laravel
 
